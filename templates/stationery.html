@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stationery Items for Sale | CampusConnect</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap">
+  
+ <link rel="stylesheet" href="{{url_for('static',filename='stationery.css')}}">
+  
+</head>
+
+<body>
+
+  <header>
+    CampusConnect Marketplace
+  </header>
+
+  <section class="page-header">
+    <h1>Stationery Items for Sale</h1>
+    <p>Get all your study materials and stationery at affordable prices!</p>
+  </section>
+
+ <!--<section class="stationery-container">
+    <div class="stationery-card">
+      <img src="https://via.placeholder.com/300x200" alt="Notebook">
+      <h3>Notebook</h3>
+      <p>100 pages</p>
+      <p class="price">₹50</p>
+      <div class="button-row">
+        <a href="{{url_for('sell')}}" class="modern-btn detail-btn">Detail More</a>
+        <a href="#" class="modern-btn chat-btn">Chat with Seller</a>
+    </div>
+    </div>
+
+    <div class="stationery-card">
+      <img src="https://via.placeholder.com/300x200" alt="Pen Set">
+      <h3>Pen Set</h3>
+      <p>Pack of 5</p>
+      <p class="price">₹120</p>
+      <div class="button-row">
+        <a href="{{url_for('sell')}}" class="modern-btn detail-btn">Detail More</a>
+        <a href="#" class="modern-btn chat-btn">Chat with Seller</a>
+    </div>
+    </div>
+
+    <div class="stationery-card">
+      <img src="https://via.placeholder.com/300x200" alt="Calculator">
+      <h3>Scientific Calculator</h3>
+      <p>By Casio</p>
+      <p class="price">₹800</p>
+      <div class="button-row">
+        <a href="{{url_for('sell')}}" class="modern-btn detail-btn">Detail More</a>
+        <a href="#" class="modern-btn chat-btn">Chat with Seller</a>
+    </div>
+    </div>
+  </section>-->
+   <section class="stationery">
+       {% for item in items %}
+       
+        <div class="stationery">
+          <img src="{{ url_for('static', filename='uploads/' ~ item[13]) }}" alt="Item Image" width="150">
+                    <h3>{{ item[1] }}</h3> <!-- title -->
+                    <p><strong>Description:</strong> {{ item[5][:100] }}...</p>
+                    <p><strong>Price:</strong> ₹{{ item[7] }}</p>
+                    <p><strong>Condition:</strong> {{ item[8] }}</p>
+                    <p><strong>Status:</strong> {{ item[12].capitalize() }}</p>
+                    <p><strong>Address:</strong> {{ item[10] }}</p>
+                    <p><strong>Department name:</strong> {{ item[3] }}</p>
+                    <p><strong>Phone no:</strong> {{ item[11] }}</p>
+                    <p><strong>Name:</strong> {{ item[2] }}</p>
+                     <p><strong>Email:</strong> {{ item[9] }}</p>
+        </div>
+      
+             
+    {% else %}
+        <p>No stationery available right now.</p>
+    {% endfor %}
+   </section>
+
+  <div class="back-link">
+    <a href="{{url_for('home')}}">← Back to Homepage</a>
+  </div>
+
+  <footer>
+    &copy; 2025 CampusConnect. All rights reserved.
+  </footer>
+
+</body>
+</html>

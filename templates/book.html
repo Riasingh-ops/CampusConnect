@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Books for Sale | CampusConnect</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap">
+  <link rel="stylesheet" href="{{url_for('static',filename='book.css')}}">
+
+
+</head>
+
+<body>
+
+  <header>
+    CampusConnect Marketplace
+  </header>
+
+  <section class="page-header">
+    <h1>Books for Sale</h1>
+    <p>Find second-hand textbooks, novels, and study materials easily!</p>
+  </section>
+
+  <section class="books-container">
+    {% for item in items %}
+
+    <div class="book-card">
+
+      <img src="{{ url_for('static', filename='uploads/' ~ item[13]) }}" alt="Item Image" width="150">
+      <h3>{{ item[1] }}</h3> <!-- title -->
+      <p><strong>Description:</strong> {{ item[5][:100] }}...</p>
+      <p><strong>Price:</strong> ₹{{ item[7] }}</p>
+      <p><strong>Condition:</strong> {{ item[8] }}</p>
+      <p><strong>Status:</strong> {{ item[12].capitalize() }}</p>
+      <p><strong>Address:</strong> {{ item[10] }}</p>
+      <p><strong>Department name:</strong> {{ item[3] }}</p>
+      <p><strong>Phone no:</strong> {{ item[11] }}</p>
+      <p><strong>Name:</strong> {{ item[2] }}</p>
+      <p><strong>Email:</strong> {{ item[9] }}</p>
+    </div>
+
+
+    {% else %}
+    <p>No books available right now.</p>
+    {% endfor %}
+  </section>
+
+  <div class="back-link">
+    <a href="{{url_for('home')}}">← Back to Homepage</a>
+  </div>
+
+  <footer>
+    &copy; 2025 CampusConnect. All rights reserved.
+  </footer>
+
+</body>
+
+</html>

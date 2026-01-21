@@ -1,0 +1,142 @@
+/* Reset and base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Main container */
+.contact-container {
+  background-color: #ffffff;
+  max-width: 600px;
+  width: 100%;
+  padding: 40px 50px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  transition: 0.3s ease;
+}
+
+/* Headings */
+h2 {
+  text-align: center;
+  color: #2c3e50;
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+p {
+  text-align: center;
+  color: #555;
+  margin-bottom: 30px;
+  font-size: 15px;
+}
+
+/* Form elements */
+form label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #333;
+  font-size: 14px;
+}
+
+input[type="text"],
+input[type="email"],
+textarea,
+select {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 20px;
+  border: 1px solid #dcdcdc;
+  border-radius: 10px;
+  font-size: 14px;
+  background-color: #f9f9f9;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #3498db;
+  background-color: #fff;
+  outline: none;
+}
+
+/* Button styling */
+button {
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  color: white;
+  background-color: #3498db;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+  background-color: #2c80b4;
+  transform: translateY(-1px);
+}
+
+/* HR line */
+hr {
+  margin: 40px 0 20px;
+  border: none;
+  border-top: 1px solid #e0e0e0;
+}
+
+/* Contact Info */
+.contact-info {
+  text-align: center;
+  color: #555;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.contact-info p {
+  margin: 6px 0;
+}
+
+/* Responsive */
+@media screen and (max-width: 600px) {
+  .contact-container {
+    padding: 30px 20px;
+    margin: 20px;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+
+  button {
+    font-size: 15px;
+  }
+  .back-link {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.back-link a {
+    color: white;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 500;
+    transition: text-decoration 0.3s;
+}
+
+.back-link a:hover {
+    text-decoration: underline;
+}
+}

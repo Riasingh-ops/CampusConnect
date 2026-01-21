@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CampusConnect Marketplace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="{{url_for('static',filename='home.css')}}">
+</head>
+
+<body>
+
+<header>
+  <div class="logo">CampusConnect</div>
+  <nav>
+    <ul>
+      <li><a href="{{url_for('home')}}">Home</a></li>
+      <li><a href="{{url_for('sell')}}">Sell</a></li>
+      <li><a href="{{url_for('about')}}">About</a></li>
+      <li><a href="{{url_for('contact')}}">Contact</a></li>
+      <li><a href="{{url_for('account')}}">Account</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Buy & Sell Easily Within Your College</h1>
+  <p>CampusConnect is the perfect place for students to exchange books, gadgets, fashion, and more.</p>
+  <button onclick="location.href='#sell'">Get Started</button>
+</section>
+
+<section id="categories" class="section">
+  <h2> Explore Categories</h2>
+  <div class="grid">
+    <div class="card">
+      <i class="fas fa-book fa-2x"></i><br>
+      <strong>Books</strong><br>
+      Find academic books.
+      <br><br>
+      <a href="{{url_for('book')}}" class="btn">Explore</a>
+    </div>
+
+    <div class="card">
+      <i class="fas fa-laptop fa-2x"></i><br>
+      <strong>Electronics</strong><br>
+      Laptops, calculators, headphones & more.
+      <br><br>
+      <a href="{{url_for('electronic')}}" class="btn">Explore</a>
+
+    </div>
+
+    <div class="card">
+      <i class="fas fa-bed fa-2x"></i><br>
+      <strong>Hostel Items</strong><br>
+      Beds, buckets, storage & hostel essentials.
+      <br><br>
+      <a href="{{url_for('hostel')}}" class="btn">Explore</a>
+    </div>
+
+    <div class="card">
+      <i class="fas fa-tshirt fa-2x"></i><br>
+      <strong>Clothing</strong><br>
+      Casual, ethnic, and college event wear.
+      <br><br>
+      <a href="{{url_for('clothes')}}" class="btn">Explore</a>
+    </div>
+
+    <div class="card">
+      <i class="fas fa-gift fa-2x"></i><br>
+      <strong>Event Supplies</strong><br>
+      Props, decoration, and organizing materials.
+      <br><br>
+      <a href="{{url_for('event')}}" class="btn">Explore</a>
+    </div>
+    <div class="card">
+      <i class="fas fa-book fa-2x"></i><br>
+      <strong>Notes</strong><br>
+      Find academic notes & guides.
+      <br><br>
+      <a href="{{url_for('note')}}" class="btn">Explore</a>
+    </div>
+      <div class="card">
+      <i class="fas fa-laptop fa-2x"></i><br>
+      <strong>Stationery</strong><br>
+      Pen set, colours, Ruler & more.
+      <br><br>
+      <a href="{{url_for('stationery')}}" class="btn">Explore</a>
+
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Why Choose CampusConnect?</h2>
+  <div class="slide-container">
+    <div class="slide-box">
+      <h3>Verified Students</h3>
+      <p>Connect only with verified students in your college for trusted exchanges.</p>
+    </div>
+    <div class="slide-box">
+      <h3>Zero Hassle</h3>
+      <p>No more stressful shipping or waiting. Meet your peers and exchange directly!</p>
+    </div>
+    <div class="slide-box">
+      <h3>Secure Deals</h3>
+      <p>Our platform ensures your privacy and reduces scam risks within the campus.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>How It Works</h2>
+  <div class="slide-container">
+    <div class="slide-box">
+      <h3>Step 1</h3>
+      <p>Sign up using your verified college email ID.</p>
+    </div>
+    <div class="slide-box">
+      <h3>Step 2</h3>
+      <p>Create your profile and start listing items or browse others.</p>
+    </div>
+    <div class="slide-box">
+      <h3>Step 3</h3>
+      <p>Chat, meet on campus and complete your deal securely.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Blogs & Tips</h2>
+  <div class="grid">
+  <div class="card">
+    <strong>Top 5 Tips to Sell Fast</strong><br>
+    Learn how to write better titles, pricing and images.
+    <br><br>
+    <a href="{{url_for('blog1')}}" class="btn">Read More</a>
+  </div>
+
+  <div class="card">
+    <strong>Buying Guide for Students</strong><br>
+    How to spot great deals and avoid scams.
+    <br><br>
+    <a href="{{url_for('blog2')}}"  class="btn">Read More</a>
+  </div>
+
+  <div class="card">
+    <strong>Hostel Hacks</strong><br>
+    Reuse, recycle and make money from old items.
+    <br><br>
+    <a href="{{url_for('blog3')}}"  class="btn">Read More</a>
+  </div>
+</div>
+</section>
+
+
+
+<section class="section" id="contact">
+  <h2>Contact Us</h2>
+  <p>Email: campusconnect@college.in | Phone: college no.</p>
+</section>
+
+<section class="cta-section">
+  <h2>Thank You!</h2>
+  <p>We appricate your time. Thanks for visiting CampusConnect - your trusted student marketplace. </p>
+  <p>Declutter your hostel room and earn money. Post an item now and reach hundreds of students instantly.</p>
+</section>
+
+<!-- Footer Section -->
+<footer style="background-color: #222; color: #fff; padding: 30px 20px; font-family: Arial, sans-serif;">
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; max-width: 1200px; margin: auto;">
+    
+    <!-- About Column -->
+    <div style="flex: 1; min-width: 250px;">
+      <h3 style="margin-bottom: 10px;">About CampusConnect</h3>
+      <p style="line-height: 1.6;">CampusConnect is a student marketplace where you can buy and sell anything within your college campus — from books to hostel items.</p>
+    </div>
+
+    <!-- Quick Links Column -->
+    <div style="flex: 1; min-width: 250x;">
+      <h3 style="margin-bottom: 10px;">Quick Links</h3>
+      <ul style="list-style: none; padding: 0;">
+        <li><a href="/" style="color: #fff; text-decoration: none;">Home</a></li>
+        <li><a href="/sell" style="color: #fff; text-decoration: none;">Sell</a></li>
+        <li><a href="#categories" style="color: #fff; text-decoration: none;">Categories</a></li>
+        <li><a href="#contact" style="color: #fff; text-decoration: none;">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact Column -->
+    <div style="flex: 1; min-width: 250px;">
+      <h3 style="margin-bottom: 10px;">Contact Info</h3>
+      <p>Email: support@campusconnect.com</p>
+      <p>Location: M.M. Mahila College, Ara</p>
+    </div>
+
+  </div>
+
+  <div style="text-align: center; margin-top: 30px; font-size: 14px; color: #ccc;">
+    <p>&copy; 2025 CampusConnect. Built for students, by students.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="{{url_for('static',filename='admin_dashboard.css')}}">
+    
+</head>
+<body>
+    <h2>Welcome Admin, {{ session.admin_name }}</h2>
+
+    <h3>📈 Status            <a href="{{ url_for('logout') }}">
+                <button type="button">Logout</button>
+            </a></h3>
+
+ 
+    <p>Total Users: {{ total_users }}</p>
+    <p>Total Items: {{ total_items }}</p>
+    
+    <h3>👥 Users</h3>
+    <table>
+        <tr>
+            <th>ID</th><th>username</th><th>Email</th><th>Action</th>
+        </tr>
+        {% for user in users %}
+        <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.username }}</td>
+            <td>{{ user.email }}</td>
+            <td><a href="{{ url_for('delete_user', user_id=user.id) }}" onclick="return confirm('Are you sure you want to delete this user?');">
+  Delete
+</a>
+</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+   <h2>User Posted Items</h2>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Posted By</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in items %}
+        <tr>
+            <td>{{ item.title }}</td>
+            <td>{{ item.category_name }}</td>
+            <td>{{ item.username }}</td>
+            <td>{{ item.price }}</td>
+            <td>{{ item.status }}</td>
+            <td><form action="{{ url_for('admin_delete_item', item_id=item.id) }}" method="POST" onsubmit="return confirm('Are you sure?');">
+    <button type="submit">Delete</button>
+</form>
+ </td>
+           
+
+
+            
+        </tr>
+        {% endfor %}
+    </tbody>
+    
+</table>
+
+
+<h2>📬 User Feedback</h2>
+<table border="1" cellpadding="10">
+    <thead>
+        <tr>
+          
+            <th>Name</th>
+            <th>Email</th>
+            <th>Rating</th>
+            <th>Message</th>
+            <th>Submitted At</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for c in contacts %}
+        <tr>
+         
+            <td>{{ c.name }}</td>
+            <td>{{ c.email }}</td>
+            <td>
+  <span style="color: gold; font-size: 18px;">
+    {% for i in range(1, 6) %}
+        {% if i <= c.rating %}
+            &#9733;  <!-- Filled star -->
+        {% else %}
+            &#9734;  <!-- Empty star -->
+        {% endif %}
+    {% endfor %}
+  </span>
+</td>
+
+            <td>{{ c.message }}</td>
+            <td>{{ c.submitted_at }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+
+
+</body>
+</html>

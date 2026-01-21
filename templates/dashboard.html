@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container my-5">
+    <h2 class="text-center mb-4">Welcome, {{ session['username'] }}</h2>
+
+    {% if items %}
+        <div class="row">
+            {% for item in items %}
+            <div class="col-md-4">
+                <div class="card mb-4 shadow-sm dashboard-card">
+                    {% if item[4] %}
+                    <img src="{{ url_for('static', filename='uploads/' ~ item[13]) }}" class="card-img-top" alt="Item Image" style="height: 200px; object-fit: cover;">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ item[1] }}</h5> <!-- title -->
+               
+                    <p><strong>Description:</strong> {{ item[5][:100] }}...</p>
+                    <p><strong>Price:</strong> ₹{{ item[7] }}</p>
+                    <p><strong>Condition:</strong> {{ item[8] }}</p>
+                    <p><strong>Status:</strong> {{ item[12].capitalize() }}</p>
+                    <p><strong>Address:</strong> {{ item[10] }}</p>
+                    <p><strong>Department name:</strong> {{ item[3] }}</p>
+                    <p><strong>Phone no:</strong> {{ item[11] }}</p>
+                    <p><strong>Name:</strong> {{ item[2] }}</p>
+                     <p><strong>Email:</strong> {{ item[9] }}</p>
+                        <a href="{{ url_for('delete_item', item_id=item[0]) }}" class="btn btn-danger btn-sm mt-2">Delete</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-center">No items found. <a href="{{ url_for('sell') }}">Sell something</a></p>
+    {% endif %}
+</div>
+ <div class="back-link">
+    <a href="{{url_for('home')}}"> ← Back to Homepage</a>
+  </div>
+
+
+</body>
+</html>

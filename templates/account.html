@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='account.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="account-panel">
+            <h1>👤 Account Panel</h1>
+            <a class="nav-link" href="{{ url_for('profile') }}">My Profile</a>
+            <a class="nav-link" href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('logout') }}">
+                <button type="button">Logout</button>
+            </a>
+        </div>
+
+        <div class="back-link">
+            <a href="{{ url_for('home') }}">← Back to Homepage</a>
+        </div>
+    </div>
+</body>
+</html>

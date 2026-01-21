@@ -1,0 +1,243 @@
+ * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+
+      
+  }
+
+  body {
+    background: #fefefe;
+    color: #222;
+  }
+
+  header {
+    background: #003566;
+    color: white;
+    padding: 1.2rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  .logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #ffd700;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+  }
+
+  nav ul li a:hover {
+    color: #ffd700;
+  }
+
+  .hero {
+    background:linear-gradient(to right, #003566, #001d3d);
+    padding: 6rem 2rem;
+    text-align: center;
+    color: white;
+  }
+
+  .hero h1 {
+  
+   font-size: 3rem;
+    margin-bottom: 20px;
+  }
+  
+
+  .hero p {
+    font-size: 1.3rem;
+    max-width: 700px;
+    margin: 0 auto 2rem;
+
+  }
+
+  .hero button {
+    background: #fff;
+    color: #007991;
+    border: none;
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .hero button:hover {
+    background: #ffd700;
+    color: #000;
+  }
+
+  .section {
+    padding: 4rem 2rem;
+    text-align: center;
+  }
+
+  .section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: #007991;
+  
+  }
+  .card .btn {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  background-color: #27ae60;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  transition: background 0.3s ease;
+}
+
+.card .btn:hover {
+  background-color: #1e8449;
+}
+
+  .section p {
+    font-size: 1.1rem;
+    max-width: 700px;
+    margin: 0 auto;
+    color: #555;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .card {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: 0.3s;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  }
+
+  .card i {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: #007991;
+  }
+
+  .slide-container {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .slide-box {
+    background: #fff;
+    border-radius: 10px;
+    padding: 2rem;
+    width: 300px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+  }
+
+  .slide-box:hover {
+    transform: scale(1.05);
+  }
+
+  .slide-box h3 {
+    font-size: 1.4rem;
+    color: #00796b;
+    margin-bottom: 1rem;
+  }
+.card .btn {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  background-color: #27ae60;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  transition: background 0.3s ease;
+}
+
+.card .btn:hover {
+  background-color: #1e8449;
+}
+  .cta-section {
+    background: #3e4e5e;
+    color: #fff;
+    padding: 4rem 2rem;
+    text-align: center;
+  }
+
+  .cta-section button {
+    margin-top: 1rem;
+    padding: 0.8rem 2rem;
+    border: none;
+    background: #ffd700;
+    color: #000;
+    font-weight: 600;
+    border-radius: 25px;
+    cursor: pointer;
+  }
+
+  footer {
+    background: #222;
+    color: #ccc;
+    padding: 4rem 2rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+  }
+
+  .footer-column h4 {
+    margin-bottom: 1rem;
+    color: #ffd700;
+  }
+
+  .footer-column ul {
+    list-style: none;
+  }
+
+  .footer-column ul li a {
+    color: #ccc;
+    text-decoration: none;
+    line-height: 2;
+    transition: 0.3s;
+  }
+
+  .footer-column ul li a:hover {
+    color: #ffd700;
+  }
+
+  .footer-bottom {
+    text-align: center;
+    margin-top: 2rem;
+  }

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Product Upload Form</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='sell.css') }}" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <div class="container">
+        <h1>Upload Product</h1>
+
+            <form id="productForm" method="POST" enctype="multipart/form-data">
+
+            <label for="image">Upload Image:</label>
+            <input type="file" id="image" name="image" accept="image/*" required />
+
+            <label>Title:</label>
+            <input type="text" name="title" required />
+
+             <label for="name">Your Name:</label>
+              <input type="text" id="name" name="name" required>
+
+                <label for="department_name">Department Name:</label>
+           <input type="text" id="department_name" name="department_name" required>
+
+            <label for="description">Product Description:</label>
+            <textarea id="description" name="description" maxlength="160" required></textarea>
+
+            <label for="price">Selling Price:</label>
+            <input type="number" id="price" name="price" required />
+
+            <label for="category">Product Category:</label>
+           
+                
+          <select id="category" name="category" required>
+    <option value="">Select a category</option>
+    {% for cat in categories %}
+        <option value="{{ cat[0] }}">{{ cat[1] }}</option>  <!-- ID as value, Name as label -->
+    {% endfor %}
+</select>
+
+
+            <label for="condition">Condition of the Product:</label>
+            <select id="condition" name="condition" required>
+                <option value="">Select condition</option>
+                <option value="new">New</option>
+                <option value="used">Used</option>
+                <option value="refurbished">Refurbished</option>
+            </select>
+              
+          
+
+           <label for="phone_number">Phone Number:</label>
+            <input type="tel" id="phone_number" name="phone_number" pattern="[0-9]{10,15}" optional>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required />
+
+            <label for="address">Location & Hostel / Address:</label>
+            <input type="text" id="address" name="address" required />
+
+            <label>Do you want to upload this item available For Rent/Sell?</label><br />
+            <label for="rent">Rent</label>
+            <input type="radio" id="rent" name="status" value="rent" />
+            <label for="sell">Sell</label>
+            <input type="radio" id="sell" name="status" value="sell" checked />
+
+            <br /><br />
+            <button type="submit">Upload</button>
+        </form>
+
+        <div id="response-message" style="margin-top: 15px; color: green; font-weight: bold;"></div>
+    </div>
+
+  <div class="back-link">
+    <a href="{{url_for('home')}}"> ← Back to Homepage</a>
+  </div>
+
+</body>
+</html>
+
+

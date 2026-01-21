@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{{ category.title() }} Items</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='category.css') }}">
+</head>
+
+<body>
+    <h1>{{ category.title() }} Items</h1>
+
+    {% if items %}
+    <div class="item-list">
+        {% for item in items %}
+        <div class="item-card">
+            <img src="{{ url_for('static', filename='uploads/' ~ item[13]) }}" alt="Item Image" width="150">
+            <h3>{{ item[1] }}</h3> <!-- title -->
+            <p><strong>Description:</strong> {{ item[5][:100] }}...</p>
+            <p><strong>Price:</strong> ₹{{ item[7] }}</p>
+            <p><strong>Condition:</strong> {{ item[8] }}</p>
+            <p><strong>Status:</strong> {{ item[12].capitalize() }}</p>
+            <p><strong>Address:</strong> {{ item[10] }}</p>
+            <p><strong>Department name:</strong> {{ item[3] }}</p>
+            <p><strong>Phone no:</strong> {{ item[11] }}</p>
+            <p><strong>Name:</strong> {{ item[2] }}</p>
+            <p><strong>Email:</strong> {{ item[9] }}</p>
+
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>No items found in this category.</p>
+    {% endif %}
+
+    <a href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
+</body>
+
+</html>
